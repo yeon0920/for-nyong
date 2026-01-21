@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>뇽아치 시뮬레이션</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <main class="wrap">
+    <section class="stage" aria-label="game stage">
+      <div class="stage__bg" aria-hidden="true"></div>
+
+      <!-- HUD -->
+      <header class="hud" aria-label="hud">
+        <div class="hud__stats hud__stats--4">
+          <div class="pstat">
+            <div class="pstat__label">배고픔</div>
+            <div class="pbar"><div id="bar-hunger" class="pbar__fill"></div></div>
+            <div id="txt-hunger" class="pstat__value">80</div>
+          </div>
+
+          <div class="pstat">
+            <div class="pstat__label">행복</div>
+            <div class="pbar"><div id="bar-happy" class="pbar__fill"></div></div>
+            <div id="txt-happy" class="pstat__value">60</div>
+          </div>
+
+          <div class="pstat">
+            <div class="pstat__label">애정</div>
+            <div class="pbar"><div id="bar-love" class="pbar__fill"></div></div>
+            <div id="txt-love" class="pstat__value">50</div>
+          </div>
+
+          <div class="pstat">
+            <div class="pstat__label">스트레스</div>
+            <div class="pbar"><div id="bar-stress" class="pbar__fill"></div></div>
+            <div id="txt-stress" class="pstat__value">10</div>
+          </div>
+        </div>
+
+        <div class="hud__sub">
+          <div class="hud__chip">DAY <span id="txt-day">1</span></div>
+          <div class="hud__chip">💰 <span id="txt-money">20</span></div>
+          <button id="btn-reset" class="hud__btn" type="button">리셋</button>
+        </div>
+      </header>
+
+      <!-- PLAYFIELD -->
+      <div class="playfield" aria-label="playfield">
+        <div class="speech" id="speech" aria-live="polite">
+          <div id="speech-text" class="speech__text">시작!</div>
+        </div>
+
+        <div class="chars" aria-hidden="true">
+          <img id="girl" class="char char--girl" src="assets/characters/girl/girl_base.png" alt="여자친구 NPC" />
+          <img id="boy" class="char char--boy" src="assets/characters/boy/boy_base.png" alt="남자아이" />
+        </div>
+
+        <div class="toast" id="toast" aria-live="polite"></div>
+
+        <!-- ENDING OVERLAY -->
+        <div class="ending" id="ending" aria-hidden="true">
+          <div class="ending__panel">
+            <img id="ending-art" class="ending__art" src="" alt="" />
+            <div class="ending__title" id="ending-title">엔딩</div>
+            <div class="ending__desc" id="ending-desc">...</div>
+            <button id="ending-reset" class="ending__btn" type="button">다시하기</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACTIONS -->
+      <footer class="actions" aria-label="actions">
+        <button class="act act--meal" data-action="meal" type="button">밥</button>
+        <button class="act act--date" data-action="date" type="button">데이트</button>
+        <button class="act act--scratch" data-action="scratch" type="button">등긁기</button>
+        <button class="act act--rest" data-action="rest" type="button">휴식</button>
+        <button class="act act--work" data-action="work" type="button">일</button>
+        <button class="act act--gift" data-action="gift" type="button">선물</button>
+      </footer>
+    </section>
+  </main>
+
+  <script src="js/game.js"></script>
+</body>
+</html>
